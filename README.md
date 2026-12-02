@@ -289,12 +289,13 @@ then `_notes/welcome.md` is at `~/Documents/GitHub/lab-notebook/_notes/welcome.m
 │
 ├── _notes/                      ➕  ADD your notebook posts here (one .md file each)
 │   ├── welcome.md                   example (delete when ready)
+│   ├── 2026-11-12-rna-extraction-batch-1.md   example lab-day post, linked to the qPCR project
 │   ├── markdown-cheatsheet.md       example and handy reference
 │   ├── cs101-recursion.md           example
 │   └── linear-algebra-vectors.md    example
 │
 ├── _projects/                   ➕  ADD your projects here (one .md file each)
-│   ├── weather-dashboard.md         example
+│   ├── qpcr-10-gene-panel.md        example: full qPCR workflow, figures, draft methods
 │   ├── personal-website.md          example
 │   └── study-group-app.md           example
 │
@@ -413,6 +414,10 @@ Test the new chambers with 6 juvenile oysters at 15 °C.
    `assets/img/notes/2026-12-03-chamber3.png`.
 2. In your post: `![Describe the image](/assets/img/notes/2026-12-03-chamber3.png)`
 
+> 💡 **Images that always work**, whatever your repo is named: write the path like this
+> (see `_projects/qpcr-10-gene-panel.md` for a real example):
+> `![Describe the image]({{ '/assets/img/notes/2026-12-03-chamber3.png' | relative_url }})`
+>
 > 💡 Keep images under ~1 MB (export as `.jpg` for photos, `.png` for plots).
 > If your repo is **not** named `<username>.github.io`, start the path with your repo name:
 > `/lab-notebook/assets/img/...`

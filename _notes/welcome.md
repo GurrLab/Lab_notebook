@@ -26,7 +26,7 @@ date: 2026-09-15
 course: CS 101            # groups notes by class (optional)
 tags: [python, recursion] # used for filtering (optional)
 summary: "One sentence."  # shown on cards (optional)
-project: "Weather Dashboard" # links this note to a project (optional)
+project: "qPCR: 10-Gene Thermal Stress Panel" # links this note to a project (optional)
 math: true                # turn on LaTeX math (optional)
 ---
 ```

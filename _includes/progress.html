@@ -3,7 +3,7 @@
 {% assign _total = _tasks | size %}
 {% if _total > 0 %}
   {% assign _done = _tasks | where: "done", true | size %}
-  {% assign _pct = _done | times: 100 | divided_by: _total %}
+  {% assign _pct = _done | times: 100 | divided_by: _total | floor %}
   <div class="progress" title="{{ _done }} of {{ _total }} tasks done">
     <div class="progress-bar" style="width: {{ _pct }}%"></div>
   </div>
