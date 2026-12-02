@@ -20,9 +20,10 @@ links:
   linkedin: ""                        # just the username part
 
 # --- Look & feel ---------------------------------------------
-# theme: "default"  → clean neutral look, colored by accent_color below
-# theme: "osu"      → Oregon State: Beaver Orange + black (light & dark)
-theme: "osu"
+# color_theme: "default"  → clean neutral look, colored by accent_color below
+# color_theme: "osu"      → Oregon State: Beaver Orange + black (light & dark)
+# (Don't rename this to "theme:". Jekyll reserves that name and the build will fail.)
+color_theme: "osu"
 accent_color: "#2f6feb"               # Used by the default theme only
 # Logos shown in the header. Leave both "" for none.
 #   logo       → used in light mode (white header)

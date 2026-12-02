@@ -1,9 +1,10 @@
 <!--
   ✅ MAINTAINER CHECKLIST (this comment is hidden on GitHub)
   Before sharing this template with the lab, search this file for "REPLACE-ME" and fill in:
-    1. Template repo URL (once it's on github.com/GurrLab)
-    2. COMES website URL
-    3. Lab contact names / channel
+    1. COMES website URL
+    2. Lab contact names / channel
+  Repo settings to set once on GurrLab/Lab_notebook: Settings → General → tick "Template repository";
+  Settings → Pages → main / (root); About ⚙️ → tick "Use your GitHub Pages website".
   Also double-check the OSU brand guide link in the "Logos" section.
 -->
 
@@ -34,14 +35,15 @@ Plan on about **20 minutes** for the whole thing.
 4. [Step 1: Get your own copy of the repository](#-step-1-get-your-own-copy-of-the-repository)
 5. [Step 2: Turn on your website](#-step-2-turn-on-your-website)
 6. [Step 3: Put your name on it](#-step-3-put-your-name-on-it)
-7. [Map of the repository: what to edit and what to leave alone](#-map-of-the-repository)
-8. [Adding a notebook post](#-adding-a-notebook-post)
-9. [Adding a project](#-adding-a-project)
-10. [Make it your own: titles, themes, logos and more](#-make-it-your-own)
-11. [Working on your computer instead of the browser](#-working-on-your-computer-optional)
-12. [Lab notebook good practice](#-lab-notebook-good-practice)
-13. [Troubleshooting](#-troubleshooting)
-14. [Cheat sheet](#-cheat-sheet)
+7. [Naming your website: title and web address](#-naming-your-website)
+8. [Map of the repository: what to edit and what to leave alone](#-map-of-the-repository)
+9. [Adding a notebook post](#-adding-a-notebook-post)
+10. [Adding a project](#-adding-a-project)
+11. [Make it your own: titles, themes, logos and more](#-make-it-your-own)
+12. [Working on your computer instead of the browser](#-working-on-your-computer-optional)
+13. [Lab notebook good practice](#-lab-notebook-good-practice)
+14. [Troubleshooting](#-troubleshooting)
+15. [Cheat sheet](#-cheat-sheet)
 
 ---
 
@@ -96,7 +98,7 @@ Pick **one** option. If you're not sure, use **Option A**.
 
 ### Option A: "Use this template" (recommended, all in the browser)
 
-1. Go to the template repository: **[REPLACE-ME: github.com/GurrLab/notebook-template](https://github.com/GurrLab)**
+1. Go to the template repository: **[github.com/GurrLab/Lab_notebook](https://github.com/GurrLab/Lab_notebook)**
 2. Click the green **Use this template** button (top right) → **Create a new repository**.
 3. Fill in the form:
    - **Owner:** your GitHub username
@@ -141,15 +143,36 @@ Use this if you're comfortable with the command line and want to edit locally.
 
 ## 🚀 Step 2: Turn on your website
 
+### 2a. Publish the site
+
 1. In **your** repository, click **⚙️ Settings** (top menu) → **Pages** (left sidebar).
 2. Under **Build and deployment**:
    - **Source:** `Deploy from a branch`
    - **Branch:** `main` and folder `/ (root)` → **Save**
 3. Wait about 1 to 2 minutes. Click the **Actions** tab to watch the build. A green ✅ means it's live.
-4. Go back to **Settings → Pages**. Your site's link is shown at the top. Bookmark it! 🎉
+4. Go back to **Settings → Pages**. Your site's address is shown at the top, for example
+   `https://<your-username>.github.io/<repo-name>/`. Bookmark it! 🎉
 
-> 💡 Add your site link to the repo's sidebar: on your repo's main page, click the ⚙️ next to **About**
-> and tick **Use your GitHub Pages website**.
+### 2b. Put a clickable link to your site in the repo's About box
+
+Visitors to your repository should be able to click straight through to your notebook website.
+This link lives in the **About** box on the right-hand side of your repo's main page. It's a repository
+setting, so it **does not copy over** from the template. Every lab member sets it once:
+
+1. Go to your repository's main page (the **<> Code** tab).
+2. On the right, find **About** and click the **⚙️ gear icon** next to it.
+3. In the box that opens:
+   - **Description:** one line about your notebook, e.g. `Jordan Smith's lab notebook · Gurr Lab, OSU`
+   - **Website:** tick ✅ **Use your GitHub Pages website**. This fills in your site address for you.
+     (Don't see the checkbox? Finish **2a** first and wait for the green ✅, or paste the address from
+     **Settings → Pages** into the Website box yourself.)
+   - **Topics** (optional): e.g. `lab-notebook`, `gurr-lab`, `oregon-state`
+4. Click **Save changes**.
+
+Your site's link now appears under **About** with a 🔗 icon. Click it to open your notebook.
+
+> 🔁 **If you rename your repository later**, your site address changes too (see
+> [Naming your website](#-naming-your-website)). Repeat **2b** afterwards so the About link points to the new address.
 
 ---
 
@@ -207,6 +230,48 @@ Wait about a minute, refresh your site, and you'll see your name in the heading.
 
 > ⚠️ In `_config.yml`, keep the spacing exactly as it is. Use **spaces, not tabs**, and wrap any
 > text containing a colon (`:`) in quotes.
+
+---
+
+## 🏷️ Naming your website
+
+Your website has two names. You can change either one at any time:
+
+| What | Where it shows | How to change it |
+|---|---|---|
+| **Site title** | Browser tab, search results, link previews | `title:` in 📄 `_config.yml` |
+| **Home page heading** | The big heading on your home page | `author:` (or `home_heading:`) in 📄 `_config.yml`. See [Step 3](#-step-3-put-your-name-on-it) |
+| **Web address (URL)** | The address bar, and the link in your repo's About box | Your **repository's name** |
+
+### Change the site title
+Open 📄 `_config.yml`, click ✏️, and edit the first setting:
+
+```yaml
+title: "Jordan Smith's Lab Notebook"
+```
+
+Commit, and the browser tab shows the new name in about a minute.
+To also show it in the top bar, set `show_title_in_header: true`.
+
+### Change the web address
+Your address is built from your GitHub username and your repository's name:
+
+| Repository name | Website address |
+|---|---|
+| `Lab_notebook` | `https://<your-username>.github.io/Lab_notebook/` |
+| `jsmith-notebook` | `https://<your-username>.github.io/jsmith-notebook/` |
+| `<your-username>.github.io` | `https://<your-username>.github.io/` (your one main personal site) |
+
+To rename it:
+
+1. Go to **⚙️ Settings** → **General**.
+2. Under **Repository name**, type the new name (lowercase and dashes are easiest, e.g. `jsmith-notebook`) → **Rename**.
+3. Wait 1 to 2 minutes for the site to rebuild at the new address. **The old address stops working.**
+4. Redo [Step 2b](#2b-put-a-clickable-link-to-your-site-in-the-repos-about-box) so the About link uses the new address.
+5. Update anywhere else you shared the old link (email signature, CV, the lab website).
+
+> 💡 You don't need to change any files when you rename. The template works out the new address by itself.
+> The one exception is images you added with a path starting `/<old-repo-name>/assets/...`: change those to the new name.
 
 ---
 
@@ -464,8 +529,8 @@ team page), so replace them:
 📄 `_config.yml`:
 
 ```yaml
-theme: "osu"              # Oregon State: Beaver Orange + black
-# theme: "default"        # Clean, neutral look
+color_theme: "osu"        # Oregon State: Beaver Orange + black
+# color_theme: "default"  # Clean, neutral look
 accent_color: "#2f6feb"   # Only used by the default theme. Any CSS color.
 ```
 
@@ -478,7 +543,7 @@ Visitors switch between light and dark with the 🌓 button. The site starts in 
 
 **Make your own theme:** open 📄 `assets/css/style.css`, find the block that starts with
 `/* ---------- Theme: Oregon State University`, copy the whole block, replace every `osu` with a new
-name (e.g. `ocean`), change the colors, then set `theme: "ocean"` in `_config.yml`.
+name (e.g. `ocean`), change the colors, then set `color_theme: "ocean"` in `_config.yml`.
 
 ### Logos
 The header shows one logo in light mode and another in dark mode. Set them in 📄 `_config.yml`:
@@ -625,7 +690,9 @@ No Ruby? On your repo page click **Code → Codespaces → Create codespace**, t
 | Note not showing on project page | `project:` must match the project's `title:` exactly, including capitals. |
 | Images broken | Check the path and capitals (`Photo.JPG` ≠ `photo.jpg`). Add your repo name to the path if it isn't `<username>.github.io`. |
 | Site has no styling | Remove any `baseurl:` line you added to `_config.yml`. |
-| 404 at your site address | Check **Settings → Pages** is set to `main` / `/ (root)` and the repo is public. |
+| 404 at your site address | Check **Settings → Pages** is set to `main` / `/ (root)` and the repo is public. Renamed the repo? The address changed: see [Naming your website](#-naming-your-website). |
+| No website link in the About box | It doesn't copy from the template. Follow [Step 2b](#2b-put-a-clickable-link-to-your-site-in-the-repos-about-box). |
+| Build fails: "The … theme could not be found" | In `_config.yml`, the setting must be `color_theme:`, not `theme:`. Jekyll reserves `theme:` for installable themes. |
 | Math shows as `$...$` | Add `math: true` to that note's front matter. |
 
 Still stuck? Ask in REPLACE-ME (lab channel). Include a link to your repo and a screenshot.
@@ -636,8 +703,11 @@ Still stuck? Ask in REPLACE-ME (lab channel). Include a link to your repo and a 
 
 | I want to… | File or folder |
 |---|---|
+| Change the site title (browser tab) | `_config.yml` → `title` |
+| Change my web address | Rename the repo: **Settings → General** (then redo Step 2b) |
+| Add my site link to the repo's About box | About ⚙️ → **Use your GitHub Pages website** |
 | Change my name / home page heading / tagline | `_config.yml` → `author`, `home_heading`, `tagline` |
-| Change theme or accent color | `_config.yml` → `theme`, `accent_color` |
+| Change theme or accent color | `_config.yml` → `color_theme`, `accent_color` |
 | Change my profile picture / team link | `assets/img/` + `_config.yml` → `avatar`, `team_profile` |
 | Change logos | `assets/img/` + `_config.yml` → `logo`, `logo_dark` |
 | Change the lab logo / 📓 | `_config.yml` → `symbol`, `symbol_dark`, `show_notebook_icon` |
