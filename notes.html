@@ -1,0 +1,21 @@
+---
+title: Notes
+permalink: /notes/
+---
+{% assign notes = site.notes | sort: "date" | reverse %}
+{% assign all_tags = "" | split: "" %}
+{% for n in notes %}{% assign all_tags = all_tags | concat: n.tags %}{% endfor %}
+{% assign all_tags = all_tags | uniq | sort %}
+{% assign courses = notes | map: "course" | compact | uniq | sort %}
+
+<p class="muted">{{ notes.size }} notes. Click a course or tag to filter.</p>
+
+<div class="filters" id="filters">
+  <button class="chip is-on" data-filter="">All</button>
+  {% for c in courses %}<button class="chip chip-course" data-filter="{{ c | slugify }}">{{ c }}</button>{% endfor %}
+  {% for t in all_tags %}<button class="chip" data-filter="{{ t | downcase }}">#{{ t }}</button>{% endfor %}
+</div>
+
+<ul class="card-list" id="filterable">
+  {% for n in notes %}{% include note-card.html note=n %}{% endfor %}
+</ul>

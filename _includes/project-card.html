@@ -1,0 +1,12 @@
+{% assign p = include.project %}
+<li class="card project-card">
+  <a class="card-link" href="{{ p.url | relative_url }}">
+    <h3>{{ p.title }}</h3>
+    {% if p.summary %}<p class="muted">{{ p.summary }}</p>{% endif %}
+  </a>
+  {% include progress.html project=p %}
+  <div class="card-meta">
+    {% if p.due %}<span>📅 Due {{ p.due | date: '%b %-d' }}</span>{% endif %}
+    {% for t in p.tags %}<span class="tag">#{{ t }}</span>{% endfor %}
+  </div>
+</li>

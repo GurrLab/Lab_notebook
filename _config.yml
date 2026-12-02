@@ -1,0 +1,91 @@
+# ============================================================
+#  ✏️  EDIT THIS FILE FIRST — it's the only file you *must* change.
+#  After saving, GitHub rebuilds your site in about a minute.
+# ============================================================
+
+# --- About you ---------------------------------------------
+title: "My Notebook"                  # Shown in the browser tab (and the top bar if show_title_in_header: true)
+author: "Your Name"                   # Home page heading becomes "Your Name's Lab Notebook"
+home_heading: ""                      # Optional: write your own heading instead, e.g. "Chris' Lab Notebook"
+tagline: "Notes, projects, and things I'm learning."
+description: "An open-source notebook for my classes and projects."
+avatar: "/assets/img/profile-placeholder.png"   # Placeholder! Upload your photo and change this, e.g. /assets/img/me.jpg
+team_profile: "https://gurr-lab.com/team"      # Placeholder! Change to YOUR profile's address on gurr-lab.com/team
+
+# Links shown in the footer and About page. Delete any you don't use.
+links:
+  github: "your-github-username"
+  email: ""                           # e.g. you@school.edu
+  website: ""
+  linkedin: ""                        # just the username part
+
+# --- Look & feel ---------------------------------------------
+# theme: "default"  → clean neutral look, colored by accent_color below
+# theme: "osu"      → Oregon State: Beaver Orange + black (light & dark)
+theme: "osu"
+accent_color: "#2f6feb"               # Used by the default theme only
+# Logos shown in the header. Leave both "" for none.
+#   logo       → used in light mode (white header)
+#   logo_dark  → used in dark mode (black header). Optional: if "", the
+#                light logo is used in both modes.
+logo: "/assets/img/osu-logo-light.png"
+logo_dark: "/assets/img/osu-logo-dark.png"
+logo_alt: "Oregon State University, Coastal Oregon Marine Experiment Station"
+
+# Lab logo shown next to your site title.
+#   symbol       → light mode     symbol_dark → dark mode ("" = use symbol in both)
+symbol: "/assets/img/gurrlab-logo-light.png"   # "" = no lab logo
+symbol_dark: "/assets/img/gurrlab-logo-dark.png"
+symbol_alt: "Gurr Lab"
+show_notebook_icon: true                   # show 📓 at the far left of the top bar
+show_title_in_header: false                # true = also show your site title in the top bar
+
+# Project board columns, in order. Each project's `status:` must match one.
+project_statuses:
+  - id: idea
+    label: "💡 Ideas"
+  - id: active
+    label: "🚧 In progress"
+  - id: paused
+    label: "⏸️ Paused"
+  - id: done
+    label: "✅ Done"
+
+# ============================================================
+#  You usually don't need to change anything below this line.
+# ============================================================
+
+# If your repo is NOT named <username>.github.io, GitHub sets the
+# base URL automatically. For local previews of a project repo, set:
+# baseurl: "/your-repo-name"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: null
+
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: notes }
+    values: { layout: note }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - _templates/
+  - vendor/
+  - .github/

@@ -1,0 +1,28 @@
+---
+layout: default
+---
+<article class="prose">
+  <p class="crumbs"><a href="{{ '/notes/' | relative_url }}">← All notes</a></p>
+  <h1>{{ page.title }}</h1>
+  <div class="card-meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+    {% if page.course %}<span class="pill pill-course">{{ page.course }}</span>{% endif %}
+    {% for t in page.tags %}<span class="tag">#{{ t }}</span>{% endfor %}
+  </div>
+  {{ content }}
+
+  {% if page.project %}
+  {% assign related = site.projects | where: "title", page.project %}
+  {% if related.size > 0 %}
+  <aside class="callout">Part of project: <a href="{{ related[0].url | relative_url }}">{{ related[0].title }}</a></aside>
+  {% endif %}
+  {% endif %}
+
+  <nav class="pager">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>{% endif %}
+  </nav>
+  {% if site.github.repository_url %}
+  <p class="small muted"><a href="{{ site.github.repository_url }}/edit/{{ site.github.source.branch | default: 'main' }}/{{ page.path }}">✏️ Edit this note on GitHub</a></p>
+  {% endif %}
+</article>

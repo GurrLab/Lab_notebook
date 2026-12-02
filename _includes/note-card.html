@@ -1,0 +1,14 @@
+{% assign n = include.note %}
+<li class="card note-card" data-tags="{{ n.tags | join: ' ' | downcase }}{% if n.course %} {{ n.course | slugify }}{% endif %}">
+  <a class="card-link" href="{{ n.url | relative_url }}">
+    <div class="card-meta">
+      <time datetime="{{ n.date | date_to_xmlschema }}">{{ n.date | date: '%b %-d, %Y' }}</time>
+      {% if n.course %}<span class="pill pill-course">{{ n.course }}</span>{% endif %}
+    </div>
+    <h3>{{ n.title }}</h3>
+    {% if n.summary %}<p class="muted">{{ n.summary }}</p>{% endif %}
+  </a>
+  {% if n.tags.size > 0 %}
+  <div class="tags">{% for t in n.tags %}<span class="tag">#{{ t }}</span>{% endfor %}</div>
+  {% endif %}
+</li>

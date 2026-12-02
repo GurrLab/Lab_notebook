@@ -1,0 +1,18 @@
+---
+title: Projects
+permalink: /projects/
+wide: true
+---
+<p class="muted">My project board. Each card is a file in the <code>_projects</code> folder.</p>
+
+<div class="board">
+  {% for col in site.project_statuses %}
+  {% assign items = site.projects | where: "status", col.id | sort: "due" %}
+  <section class="column">
+    <h2>{{ col.label }} <span class="count">{{ items.size }}</span></h2>
+    <ul class="card-list">
+      {% for p in items %}{% include project-card.html project=p %}{% else %}<li class="empty muted small">Nothing here</li>{% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

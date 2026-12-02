@@ -1,0 +1,11 @@
+{% comment %} Computes progress from a project's `tasks:` list. Usage: include progress.html project=p {% endcomment %}
+{% assign _tasks = include.project.tasks %}
+{% assign _total = _tasks | size %}
+{% if _total > 0 %}
+  {% assign _done = _tasks | where: "done", true | size %}
+  {% assign _pct = _done | times: 100 | divided_by: _total %}
+  <div class="progress" title="{{ _done }} of {{ _total }} tasks done">
+    <div class="progress-bar" style="width: {{ _pct }}%"></div>
+  </div>
+  <span class="small muted">{{ _done }}/{{ _total }} tasks · {{ _pct }}%</span>
+{% endif %}

@@ -1,0 +1,12 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>© {{ site.time | date: '%Y' }} {{ site.author }}</span>
+    <span class="footer-links">
+      {% if site.links.github and site.links.github != "" %}<a href="https://github.com/{{ site.links.github }}">GitHub</a>{% endif %}
+      {% if site.links.email and site.links.email != "" %}<a href="mailto:{{ site.links.email }}">Email</a>{% endif %}
+      {% if site.links.website and site.links.website != "" %}<a href="{{ site.links.website }}">Website</a>{% endif %}
+      {% if site.links.linkedin and site.links.linkedin != "" %}<a href="https://www.linkedin.com/in/{{ site.links.linkedin }}">LinkedIn</a>{% endif %}
+    </span>
+    <span class="muted small">Built with the open-source Student Notebook template</span>
+  </div>
+</footer>

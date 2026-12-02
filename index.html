@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<section class="hero">
+  {% if site.avatar and site.avatar != "" %}
+    {% if site.team_profile and site.team_profile != "" %}<a class="avatar-link" href="{{ site.team_profile }}" title="My Gurr Lab team profile">{% endif %}
+    <img class="avatar" src="{{ site.avatar | relative_url }}" alt="Profile picture of {{ site.author }}">
+    {% if site.team_profile and site.team_profile != "" %}</a>{% endif %}
+  {% endif %}
+  <div>
+    <h1>{% if site.home_heading and site.home_heading != "" %}{{ site.home_heading }}{% else %}{{ site.author }}'s Lab Notebook{% endif %}</h1>
+    <p class="lead">{{ site.tagline }}</p>
+    {% if site.team_profile and site.team_profile != "" %}<p class="profile-link"><a href="{{ site.team_profile }}">View my Gurr Lab team profile →</a></p>{% endif %}
+  </div>
+</section>
+
+<div class="grid-2">
+  <section>
+    <div class="section-head">
+      <h2>Recent notes</h2>
+      <a href="{{ '/notes/' | relative_url }}">All notes →</a>
+    </div>
+    {% assign recent = site.notes | sort: "date" | reverse %}
+    <ul class="card-list">
+      {% for n in recent limit: 5 %}{% include note-card.html note=n %}{% endfor %}
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head">
+      <h2>Active projects</h2>
+      <a href="{{ '/projects/' | relative_url }}">Project board →</a>
+    </div>
+    {% assign active = site.projects | where: "status", "active" %}
+    <ul class="card-list">
+      {% for p in active %}{% include project-card.html project=p %}{% else %}<li class="muted">No active projects yet.</li>{% endfor %}
+    </ul>
+  </section>
+</div>

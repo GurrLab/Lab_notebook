@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% assign status = site.project_statuses | where: "id", page.status | first %}
+<article class="prose">
+  <p class="crumbs"><a href="{{ '/projects/' | relative_url }}">← All projects</a></p>
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="lead">{{ page.summary }}</p>{% endif %}
+
+  <dl class="facts">
+    <div><dt>Status</dt><dd><span class="pill status-{{ page.status }}">{{ status.label | default: page.status }}</span></dd></div>
+    {% if page.start %}<div><dt>Started</dt><dd>{{ page.start | date: '%b %-d, %Y' }}</dd></div>{% endif %}
+    {% if page.due %}<div><dt>Due</dt><dd>{{ page.due | date: '%b %-d, %Y' }}</dd></div>{% endif %}
+    {% if page.repo and page.repo != "" %}<div><dt>Code</dt><dd><a href="{{ page.repo }}">Repository</a></dd></div>{% endif %}
+    {% if page.demo and page.demo != "" %}<div><dt>Demo</dt><dd><a href="{{ page.demo }}">Live demo</a></dd></div>{% endif %}
+  </dl>
+
+  {% if page.tasks.size > 0 %}
+  <section class="tasks">
+    <h2>Tasks</h2>
+    {% include progress.html project=page %}
+    <ul class="checklist">
+      {% for task in page.tasks %}
+      <li class="{% if task.done %}done{% endif %}"><span aria-hidden="true">{% if task.done %}☑{% else %}☐{% endif %}</span> {{ task.name }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {{ content }}
+
+  {% assign linked = site.notes | where: "project", page.title | sort: "date" | reverse %}
+  {% if linked.size > 0 %}
+  <section>
+    <h2>Related notes</h2>
+    <ul class="card-list">{% for n in linked %}{% include note-card.html note=n %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+</article>

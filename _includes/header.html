@@ -1,0 +1,40 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      {% if site.show_notebook_icon != false %}<span class="brand-notebook" aria-hidden="true">📓</span>{% endif %}
+      {% if site.logo and site.logo != "" %}
+      {% if site.logo_dark and site.logo_dark != "" %}
+      <img class="brand-logo logo-light" src="{{ site.logo | relative_url }}" alt="{{ site.logo_alt | default: '' }}">
+      <img class="brand-logo logo-dark" src="{{ site.logo_dark | relative_url }}" alt="{{ site.logo_alt | default: '' }}">
+      {% else %}
+      <img class="brand-logo" src="{{ site.logo | relative_url }}" alt="{{ site.logo_alt | default: '' }}">
+      {% endif %}
+      {% endif %}
+      <span class="brand-title{% if site.logo and site.logo != '' %} has-divider{% endif %}">
+        {% if site.symbol and site.symbol != "" %}
+        {% if site.symbol_dark and site.symbol_dark != "" %}
+        <img class="brand-symbol logo-light" src="{{ site.symbol | relative_url }}" alt="{{ site.symbol_alt | default: '' }}">
+        <img class="brand-symbol logo-dark" src="{{ site.symbol_dark | relative_url }}" alt="{{ site.symbol_alt | default: '' }}">
+        {% else %}
+        <img class="brand-symbol" src="{{ site.symbol | relative_url }}" alt="{{ site.symbol_alt | default: '' }}">
+        {% endif %}
+        {% endif %}
+        {% if site.show_title_in_header %}<span class="brand-text">{{ site.title }}</span>{% endif %}
+      </span>
+    </a>
+    <nav class="nav">
+      {% assign here = page.url %}
+      <a href="{{ '/notes/' | relative_url }}" {% if here contains '/notes/' %}aria-current="page"{% endif %}>Notes</a>
+      <a href="{{ '/projects/' | relative_url }}" {% if here contains '/projects/' %}aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ '/about/' | relative_url }}" {% if here == '/about/' %}aria-current="page"{% endif %}>About</a>
+      <button class="icon-btn" id="search-open" aria-label="Search (press /)" title="Search (press /)">🔍</button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌓</button>
+    </nav>
+  </div>
+</header>
+
+<dialog id="search-dialog" class="search-dialog" data-index="{{ '/search.json' | relative_url }}">
+  <input id="search-input" type="search" placeholder="Search notes and projects…" autocomplete="off">
+  <ul id="search-results" class="search-results"></ul>
+  <p class="muted small">Press <kbd>Esc</kbd> to close</p>
+</dialog>
